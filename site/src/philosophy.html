@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>私たちの想い|VISION コーポレートサイト案</title>
+<meta name="claude:search" content="株式会社VISIONのコーポレートサイト試作の「私たちの想い」ページ。ミッション、ビジョン、大切にする価値観8項目を、黒と白の画面に大きな文字で順に見せる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 設計: 黒・白・灰のみ／角丸なし／全面映像+ロゴだけの引き算。映像3本(事業ごと)をゆっくり切り替える */
+:root{--bk:#0b0b0b;--wh:#fff;--g1:#bdbdbd;--g2:#6f6f6f;--line:rgba(255,255,255,.3);--pad:clamp(22px,4.5vw,64px);--sec:clamp(56px,9vw,132px);--blk:clamp(40px,6vw,84px);--hd:clamp(20px,3vw,44px)}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html,body{height:100%;background:var(--bk);color:var(--wh)}
+body{font-weight:500;font-family:"Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.en{font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:.14em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hd{position:fixed;transition:color .5s;color:#fff;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad)}
+.hd .wm{height:16px;width:auto;display:block}.hd .wm g{transition:fill .5s}.hd{transition:color .5s,background .5s}.hd.dk{color:#0b0b0b;background:rgba(255,255,255,.94)}.hd.dk .wm g{fill:#0b0b0b}
+.nav{display:flex;gap:clamp(18px,2.6vw,40px);font-size:14.5px;font-weight:500;letter-spacing:.12em}
+.nav a{position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+.menu{display:none;background:none;border:0;color:inherit;font-size:11px;padding:8px 0;cursor:pointer}
+@media (max-width:760px){.nav{display:none}.menu{display:block}.hd{padding:18px var(--pad)}.hd .wm{height:13px}}
+</style>
+<header class="hd dk">
+  <a href="index.html" aria-label="VISION トップ">{{WORDMARK}}</a>
+  <nav class="nav" aria-label="メインメニュー">
+    <a href="philosophy.html">私たちの想い</a><a href="business.html">事業内容</a><a href="company.html">企業情報</a><a href="index.html#news">お知らせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-expanded="false"><i></i><i></i><i></i></button>
+</header>
+
+<style>
+.menu{display:none;position:relative;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:0;color:inherit;cursor:pointer}
+.menu i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s,top .45s cubic-bezier(.2,.7,.2,1)}
+.menu i:nth-child(1){top:15px}.menu i:nth-child(2){top:21px}.menu i:nth-child(3){top:27px}
+body.mo .menu i:nth-child(1){top:21px;transform:rotate(45deg)}body.mo .menu i:nth-child(2){opacity:0}body.mo .menu i:nth-child(3){top:21px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:15;background:#0b0b0b;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 var(--pad);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+body.mo .mnav{opacity:1;visibility:visible}
+body.mo{overflow:hidden}
+body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .wm g{fill:#fff!important}
+.mnav a{display:flex;align-items:baseline;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:22px;font-weight:700;letter-spacing:.08em}
+.mnav a small{font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;color:#8a8a8a}
+@media (max-width:760px){.menu{display:block}}
+</style>
+<nav class="mnav" aria-label="メニュー"><a href="philosophy.html"><small>01</small>私たちの想い</a><a href="business.html"><small>02</small>事業内容</a><a href="company.html"><small>03</small>企業情報</a><a href="index.html#news"><small>04</small>お知らせ</a></nav>
+<style>
+.sec{padding:var(--sec) var(--pad);position:relative}
+.wh{background:#fff;color:#0b0b0b}.bk{background:var(--bk);color:#fff}
+.lb{display:flex;align-items:center;gap:16px;font-size:clamp(14px,1.25vw,17px);margin-bottom:var(--hd)}
+.lb::before{content:"";width:clamp(28px,3.4vw,48px);height:1.5px;background:currentColor}
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.more{display:inline-flex;align-items:center;gap:14px;font-size:16px;font-weight:500;letter-spacing:.12em;padding:6px 0;margin-top:clamp(36px,5vw,64px)}
+.more::after{content:"→";font-family:Montserrat,sans-serif;font-weight:600;font-size:17px;letter-spacing:0;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.more:hover::after{transform:translateX(8px)}
+.kari{display:inline-block;font-size:10px;letter-spacing:.08em;border:1px solid currentColor;padding:2px 7px;opacity:.55;vertical-align:middle;margin-left:8px;font-weight:400}
+</style>
+
+<style>
+html,body{background:#fff}
+.ph1{padding:clamp(128px,15vw,200px) var(--pad) var(--blk);background:#fff;color:#0b0b0b}
+.ph1 h1{font-size:clamp(34px,6vw,84px);font-weight:700;line-height:1.45;letter-spacing:.04em}
+.ph1 h1 span,.st h2 span{display:inline-block}
+.ph1 .lb{margin-bottom:clamp(20px,3vw,36px)}
+.st{padding:var(--sec) var(--pad);display:grid;grid-template-columns:1fr 2.4fr;gap:clamp(20px,5vw,80px)}
+.st.w{background:#fff;color:#0b0b0b}.st.b{background:var(--bk);color:#fff}
+.st .no{font-size:clamp(15px,1.3vw,18px);letter-spacing:.16em}
+.st .no b{display:block;font-family:"Noto Sans JP",sans-serif;font-size:14.5px;font-weight:500;margin-top:10px;opacity:.75;letter-spacing:.1em}
+.st h2{font-size:clamp(24px,4.2vw,60px);font-weight:700;line-height:1.55;letter-spacing:.05em}
+.st p{margin-top:var(--hd);font-size:clamp(14px,1.25vw,17px);line-height:2.4;max-width:34em}
+.st p+p{margin-top:1.6em}
+.st p.ex{max-width:none}
+.st p.ex{font-size:clamp(17px,1.45vw,20px);font-weight:500;line-height:2.05;letter-spacing:.03em}
+.st p.ex>span{display:block}
+.st p.ex>span.g{margin-top:1.15em}
+.st p.ex>span>span{display:inline-block}
+@media (max-width:760px){.st h2{font-size:min(24px,6.2vw)}.st p.ex{font-size:16px;line-height:1.9;letter-spacing:.02em}.st p.ex>span.g{margin-top:1.3em}}
+.tri{margin-top:clamp(40px,6vw,72px);border-top:1px solid currentColor}
+.tri li{list-style:none;display:grid;grid-template-columns:3em 15em 1fr;gap:16px;padding:clamp(20px,2.6vw,30px) 0;border-bottom:1px solid rgba(128,128,128,.4);font-size:clamp(14px,1.2vw,16px);line-height:2}
+.tri b{font-weight:700;letter-spacing:.06em}
+.tri i{font-style:normal;font-size:12px;opacity:.6;padding-top:3px}
+.v8{margin-top:0;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,5vw,72px);border-top:0}
+.v8 li{grid-template-columns:3em 1fr!important;border-top:1px solid currentColor;border-bottom:0!important;padding:clamp(22px,2.8vw,34px) 0!important}
+.v8 b{font-size:clamp(17px,2vw,26px);letter-spacing:.06em}
+.v8 i{padding-top:.7em!important}
+@media (max-width:760px){.v8{grid-template-columns:1fr}}
+.end{background:#fff;color:#0b0b0b;padding:var(--blk) var(--pad);display:flex;flex-wrap:wrap;gap:20px clamp(32px,6vw,96px)}
+@media (max-width:760px){.st{grid-template-columns:1fr}.tri li{grid-template-columns:2.4em 1fr}.tri li span{grid-column:2}}
+</style>
+<main>
+<section class="ph1">
+  <p class="lb en">MISSION / VISION / VALUE</p>
+  <h1 class="rv">私たちの想い</h1>
+</section>
+
+<section class="st b" id="mission">
+  <p class="no en">MISSION<b>私たちの使命</b></p>
+  <div class="rv"><h2><span>美しく、カッコよく。</span><br><span>もっと自分を好きになる。</span></h2>
+  <p class="ex"><span><span>「もっと美しくなりたい」</span><span>「もっとカッコよくなりたい」。</span></span><span><span>だれもが抱く、そんな想い。</span></span><span class="g"><span>けれど、変わりたい気持ちがあっても、</span></span><span><span>きっかけがなければ、</span><span>最初の一歩は</span><span>なかなか踏み出せません。</span></span><span class="g"><span>だからこそ私たちは、</span><span>その「きっかけ」をつくります。</span></span><span><span>見た目が変わり、心が変わり、</span><span>本来の自信を取り戻していく。</span></span><span class="g"><span>美しく、カッコよくなることで、</span><span>もっと自分を好きになる人を増やす。</span></span><span><span>それが、VISIONの使命です。</span></span></p></div>
+</section>
+
+<section class="st w" id="vision">
+  <p class="no en">VISION<b>目指す世界</b></p>
+  <div class="rv"><h2><span>誰もがもっと</span><span>自分を好きになれる、</span><span>きっかけと世界を創る。</span></h2>
+  <p class="ex"><span><span>一人の変化は、</span><span>周りの人を変えていく。</span></span><span><span>家族へ、仲間へ、</span><span>そして社会へと広がっていきます。</span></span><span class="g"><span>体を動かすこと。</span><span>悩みに向き合うこと。</span><span>なりたい自分に近づくこと。</span></span><span class="g"><span>私たちは、</span><span>そのきっかけを一つでも多くつくり、</span></span><span><span>誰もが自分らしく、</span><span>胸を張って生きられる世界を</span><span>目指し続けます。</span></span></p></div>
+</section>
+
+<section class="st b" id="value">
+  <p class="no en">VALUE<b>大切にする価値観</b></p>
+  <div class="rv">
+  <ul class="tri v8">
+    <li><i class="en">01</i><b>元気にあいさつをする。</b></li>
+    <li><i class="en">02</i><b>感謝と思いやりを持つ。</b></li>
+    <li><i class="en">03</i><b>志高く挑戦し成長する。</b></li>
+    <li><i class="en">04</i><b>主体性を発揮し楽しむ。</b></li>
+    <li><i class="en">05</i><b>興味を持って理解する。</b></li>
+    <li><i class="en">06</i><b>目標達成に責任を持つ。</b></li>
+    <li><i class="en">07</i><b>仲間を想い協力しあう。</b></li>
+    <li><i class="en">08</i><b>自分を信じ誇りを持つ。</b></li>
+  </ul></div>
+</section>
+
+<section class="end" style="border-top:1px solid #0b0b0b;margin:0 var(--pad);padding-left:0;padding-right:0">
+  <a class="more" style="margin-top:0" href="company.html#message">代表メッセージ</a>
+  <a class="more" style="margin-top:0" href="business.html">事業内容</a>
+</section>
+</main>
+<style>
+.fo{background:var(--bk);color:#fff;padding:var(--blk) var(--pad) 36px}
+.fo .tl{width:min(132px,28vw)}
+.fo .ct{margin-top:clamp(36px,5vw,64px);padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font-size:15px;letter-spacing:.04em;color:#f0f0f0;line-height:2}
+.fo small{display:block;margin-top:44px;font-size:10px;color:var(--g2)}
+</style>
+<footer class="fo" id="contact">
+  {{TAGLINE}}
+  <div class="ct"><p>お問い合わせはメールにて承ります。<br>(メールアドレスをここに記載)<span class="kari">未設定</span></p>
+  <p><a href="philosophy.html">私たちの想い</a> / <a href="business.html">事業内容</a> / <a href="company.html">企業情報</a> / <a href="index.html#news">お知らせ</a> / <a href="privacy.html">プライバシーポリシー</a></p></div>
+  <small class="en">© VISION Inc.</small>
+</footer>
+<script>
+(function(){var rv=[].slice.call(document.querySelectorAll('.rv'));
+if(window.matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});rv.forEach(function(e){io.observe(e)})})();
+</script>
+<script>
+(function(){var b=document.querySelector('.menu'),n=document.querySelector('.mnav');if(!b||!n)return;
+function set(o){document.body.classList.toggle('mo',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く')}
+b.addEventListener('click',function(){set(!document.body.classList.contains('mo'))});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>プライバシーポリシー|VISION コーポレートサイト案</title>
+<meta name="claude:search" content="株式会社VISIONのコーポレートサイト試作のプライバシーポリシーのページ。取得する情報、利用目的、第三者提供、安全管理、開示などの請求、問い合わせ窓口を条項ごとに並べた下書きで、未確定の箇所に札が付いている。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 設計: 黒・白・灰のみ／角丸なし／全面映像+ロゴだけの引き算。映像3本(事業ごと)をゆっくり切り替える */
+:root{--bk:#0b0b0b;--wh:#fff;--g1:#bdbdbd;--g2:#6f6f6f;--line:rgba(255,255,255,.3);--pad:clamp(22px,4.5vw,64px);--sec:clamp(56px,9vw,132px);--blk:clamp(40px,6vw,84px);--hd:clamp(20px,3vw,44px)}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html,body{height:100%;background:var(--bk);color:var(--wh)}
+body{font-weight:500;font-family:"Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.en{font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:.14em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hd{position:fixed;transition:color .5s;color:#fff;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad)}
+.hd .wm{height:16px;width:auto;display:block}.hd .wm g{transition:fill .5s}.hd{transition:color .5s,background .5s}.hd.dk{color:#0b0b0b;background:rgba(255,255,255,.94)}.hd.dk .wm g{fill:#0b0b0b}
+.nav{display:flex;gap:clamp(18px,2.6vw,40px);font-size:14.5px;font-weight:500;letter-spacing:.12em}
+.nav a{position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+.menu{display:none;background:none;border:0;color:inherit;font-size:11px;padding:8px 0;cursor:pointer}
+@media (max-width:760px){.nav{display:none}.menu{display:block}.hd{padding:18px var(--pad)}.hd .wm{height:13px}}
+</style>
+<header class="hd dk">
+  <a href="index.html" aria-label="VISION トップ">{{WORDMARK}}</a>
+  <nav class="nav" aria-label="メインメニュー">
+    <a href="philosophy.html">私たちの想い</a><a href="business.html">事業内容</a><a href="company.html">企業情報</a><a href="index.html#news">お知らせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-expanded="false"><i></i><i></i><i></i></button>
+</header>
+
+<style>
+.menu{display:none;position:relative;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:0;color:inherit;cursor:pointer}
+.menu i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s,top .45s cubic-bezier(.2,.7,.2,1)}
+.menu i:nth-child(1){top:15px}.menu i:nth-child(2){top:21px}.menu i:nth-child(3){top:27px}
+body.mo .menu i:nth-child(1){top:21px;transform:rotate(45deg)}body.mo .menu i:nth-child(2){opacity:0}body.mo .menu i:nth-child(3){top:21px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:15;background:#0b0b0b;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 var(--pad);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+body.mo .mnav{opacity:1;visibility:visible}
+body.mo{overflow:hidden}
+body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .wm g{fill:#fff!important}
+.mnav a{display:flex;align-items:baseline;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:22px;font-weight:700;letter-spacing:.08em}
+.mnav a small{font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;color:#8a8a8a}
+@media (max-width:760px){.menu{display:block}}
+</style>
+<nav class="mnav" aria-label="メニュー"><a href="philosophy.html"><small>01</small>私たちの想い</a><a href="business.html"><small>02</small>事業内容</a><a href="company.html"><small>03</small>企業情報</a><a href="index.html#news"><small>04</small>お知らせ</a></nav>
+<style>
+.sec{padding:var(--sec) var(--pad);position:relative}
+.wh{background:#fff;color:#0b0b0b}.bk{background:var(--bk);color:#fff}
+.lb{display:flex;align-items:center;gap:16px;font-size:clamp(14px,1.25vw,17px);margin-bottom:var(--hd)}
+.lb::before{content:"";width:clamp(28px,3.4vw,48px);height:1.5px;background:currentColor}
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.more{display:inline-flex;align-items:center;gap:14px;font-size:16px;font-weight:500;letter-spacing:.12em;padding:6px 0;margin-top:clamp(36px,5vw,64px)}
+.more::after{content:"→";font-family:Montserrat,sans-serif;font-weight:600;font-size:17px;letter-spacing:0;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.more:hover::after{transform:translateX(8px)}
+.kari{display:inline-block;font-size:10px;letter-spacing:.08em;border:1px solid currentColor;padding:2px 7px;opacity:.55;vertical-align:middle;margin-left:8px;font-weight:400}
+</style>
+
+<style>
+html,body{background:#fff}
+.pg{padding:clamp(128px,15vw,200px) var(--pad) var(--blk);background:#fff;color:#0b0b0b}
+.pg h1{font-size:clamp(28px,5vw,68px);font-weight:700;letter-spacing:.05em;line-height:1.3}
+.pg .lb{margin-bottom:clamp(20px,3vw,36px)}
+.pg .nt{margin-top:var(--hd);font-size:14px;line-height:1.9;border:1px solid #0b0b0b;padding:14px 16px;max-width:44em}
+.ppw{padding:0 var(--pad) var(--sec);color:#0b0b0b}
+.pp{display:grid;grid-template-columns:1fr 2.4fr;gap:clamp(12px,5vw,80px);padding:clamp(28px,4vw,48px) 0;border-top:1px solid #d9d9d9}
+.pp:first-child{border-top:1px solid #0b0b0b}
+.pp h2{font-size:clamp(17px,1.6vw,21px);font-weight:700;letter-spacing:.04em;line-height:1.7}
+.pp p,.pp li{font-size:clamp(16px,1.35vw,18.5px);line-height:2;color:#111;max-width:38em}
+.pp ul{margin-top:.6em;padding-left:1.3em}
+.pp li+li{margin-top:.2em}
+.dt{margin-top:clamp(28px,4vw,48px);font-size:15px;color:#333}
+@media (max-width:760px){.pp{grid-template-columns:1fr}}
+</style>
+<main>
+<section class="pg"><p class="lb en">PRIVACY POLICY</p><h1>プライバシーポリシー</h1>
+<p class="nt">この文章は下書きです。公開前に、内容が実際の運用と合っているかをご確認のうえ、専門家の確認を受けることをおすすめします。</p></section>
+<div class="ppw"><section class="pp rv"><h2>1. 基本方針</h2><div><p>株式会社VISION(以下「当社」)は、個人情報の保護に関する法律その他の関係法令を守り、お預かりした個人情報を適切に取り扱います。</p></div></section><section class="pp rv"><h2>2. 取得する情報</h2><div><p>当社は、本サイトを通じて次の情報を取得することがあります。</p><ul><li>お問い合わせの際にご提供いただく、お名前、会社名、メールアドレス、お問い合わせの内容</li><li>本サイトの閲覧状況に関する情報(閲覧したページ、日時、ご利用の端末やブラウザの種類など)<span class="kari">アクセス解析を使う場合のみ</span></li></ul></div></section><section class="pp rv"><h2>3. 利用目的</h2><div><p>取得した個人情報は、次の目的の範囲で利用します。</p><ul><li>お問い合わせへの回答、ご連絡のため</li><li>本サイトの改善、運営状況の把握のため</li><li>法令に基づく対応のため</li></ul></div></section><section class="pp rv"><h2>4. 第三者への提供</h2><div><p>当社は、法令で認められる場合を除き、ご本人の同意なく個人情報を第三者に提供しません。</p></div></section><section class="pp rv"><h2>5. 業務の委託</h2><div><p>利用目的の達成に必要な範囲で、個人情報の取り扱いを外部に委託することがあります。その場合は、委託先を適切に選び、必要な監督を行います。</p></div></section><section class="pp rv"><h2>6. 安全管理</h2><div><p>当社は、個人情報の漏えい、滅失、き損を防ぐため、必要かつ適切な安全管理の措置を講じます。</p></div></section><section class="pp rv"><h2>7. アクセス解析について</h2><div><p>本サイトでは、利用状況を把握するためにCookieなどを用いたアクセス解析ツールを使用することがあります。これにより個人を特定する情報を取得することはありません。ブラウザの設定により、Cookieを無効にすることができます。<span class="kari">使用するツールが決まり次第、名称を記載</span></p></div></section><section class="pp rv"><h2>8. 開示・訂正・削除などのご請求</h2><div><p>ご本人から、個人情報の開示、訂正、利用停止、削除などのご請求があった場合は、ご本人であることを確認したうえで、法令に従い速やかに対応します。下記の窓口までご連絡ください。</p></div></section><section class="pp rv"><h2>9. 各事業のサービスについて</h2><div><p>本ポリシーは、本サイト(株式会社VISIONのコーポレートサイト)に適用されます。VISION24、各クリニック、オンラインクリニックなど、各サービスでの個人情報の取り扱いは、それぞれのサービスが定めるプライバシーポリシーによります。</p></div></section><section class="pp rv"><h2>10. 改定</h2><div><p>当社は、必要に応じて本ポリシーを改定することがあります。改定した場合は、本サイトでお知らせします。</p></div></section><section class="pp rv"><h2>11. お問い合わせ窓口</h2><div><p>株式会社VISION<br>〒810-0075 福岡県福岡市中央区港2-3-1 5F<br>メール:(メールアドレスをここに記載)<span class="kari">未設定</span></p></div></section><p class="dt">制定日:(公開日を記載)<span class="kari">未設定</span></p></div>
+</main>
+<style>
+.fo{background:var(--bk);color:#fff;padding:var(--blk) var(--pad) 36px}
+.fo .tl{width:min(132px,28vw)}
+.fo .ct{margin-top:clamp(36px,5vw,64px);padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font-size:15px;letter-spacing:.04em;color:#f0f0f0;line-height:2}
+.fo small{display:block;margin-top:44px;font-size:10px;color:var(--g2)}
+</style>
+<footer class="fo" id="contact">
+  {{TAGLINE}}
+  <div class="ct"><p>お問い合わせはメールにて承ります。<br>(メールアドレスをここに記載)<span class="kari">未設定</span></p>
+  <p><a href="philosophy.html">私たちの想い</a> / <a href="business.html">事業内容</a> / <a href="company.html">企業情報</a> / <a href="index.html#news">お知らせ</a> / <a href="privacy.html">プライバシーポリシー</a></p></div>
+  <small class="en">© VISION Inc.</small>
+</footer>
+<script>
+(function(){var rv=[].slice.call(document.querySelectorAll('.rv'));
+if(window.matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});rv.forEach(function(e){io.observe(e)})})();
+</script>
+<script>
+(function(){var b=document.querySelector('.menu'),n=document.querySelector('.mnav');if(!b||!n)return;
+function set(o){document.body.classList.toggle('mo',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く')}
+b.addEventListener('click',function(){set(!document.body.classList.contains('mo'))});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+</script>
+</body>
+</html>

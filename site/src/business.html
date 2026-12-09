@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>事業内容|VISION コーポレートサイト案</title>
+<meta name="claude:search" content="株式会社VISIONのコーポレートサイト試作の事業内容ページ。フィットネスジム事業、メディカル支援事業、ヘルスケア事業の3つを、写真枠、短い言葉、説明文、取り組みの一覧、関連サイトへのリンクで順に紹介する。文章と写真は仮の内容を含む。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 設計: 黒・白・灰のみ／角丸なし／全面映像+ロゴだけの引き算。映像3本(事業ごと)をゆっくり切り替える */
+:root{--bk:#0b0b0b;--wh:#fff;--g1:#bdbdbd;--g2:#6f6f6f;--line:rgba(255,255,255,.3);--pad:clamp(22px,4.5vw,64px);--sec:clamp(56px,9vw,132px);--blk:clamp(40px,6vw,84px);--hd:clamp(20px,3vw,44px)}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html,body{height:100%;background:var(--bk);color:var(--wh)}
+body{font-weight:500;font-family:"Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.en{font-family:Montserrat,sans-serif;font-weight:700;letter-spacing:.14em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hd{position:fixed;transition:color .5s;color:#fff;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad)}
+.hd .wm{height:16px;width:auto;display:block}.hd .wm g{transition:fill .5s}.hd{transition:color .5s,background .5s}.hd.dk{color:#0b0b0b;background:rgba(255,255,255,.94)}.hd.dk .wm g{fill:#0b0b0b}
+.nav{display:flex;gap:clamp(18px,2.6vw,40px);font-size:14.5px;font-weight:500;letter-spacing:.12em}
+.nav a{position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+.menu{display:none;background:none;border:0;color:inherit;font-size:11px;padding:8px 0;cursor:pointer}
+@media (max-width:760px){.nav{display:none}.menu{display:block}.hd{padding:18px var(--pad)}.hd .wm{height:13px}}
+</style>
+<header class="hd dk">
+  <a href="index.html" aria-label="VISION トップ">{{WORDMARK}}</a>
+  <nav class="nav" aria-label="メインメニュー">
+    <a href="philosophy.html">私たちの想い</a><a href="business.html">事業内容</a><a href="company.html">企業情報</a><a href="index.html#news">お知らせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-expanded="false"><i></i><i></i><i></i></button>
+</header>
+
+<style>
+.menu{display:none;position:relative;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:0;color:inherit;cursor:pointer}
+.menu i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s,top .45s cubic-bezier(.2,.7,.2,1)}
+.menu i:nth-child(1){top:15px}.menu i:nth-child(2){top:21px}.menu i:nth-child(3){top:27px}
+body.mo .menu i:nth-child(1){top:21px;transform:rotate(45deg)}body.mo .menu i:nth-child(2){opacity:0}body.mo .menu i:nth-child(3){top:21px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:15;background:#0b0b0b;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 var(--pad);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+body.mo .mnav{opacity:1;visibility:visible}
+body.mo{overflow:hidden}
+body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .wm g{fill:#fff!important}
+.mnav a{display:flex;align-items:baseline;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:22px;font-weight:700;letter-spacing:.08em}
+.mnav a small{font-family:Montserrat,sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;color:#8a8a8a}
+@media (max-width:760px){.menu{display:block}}
+</style>
+<nav class="mnav" aria-label="メニュー"><a href="philosophy.html"><small>01</small>私たちの想い</a><a href="business.html"><small>02</small>事業内容</a><a href="company.html"><small>03</small>企業情報</a><a href="index.html#news"><small>04</small>お知らせ</a></nav>
+<style>
+.sec{padding:var(--sec) var(--pad);position:relative}
+.wh{background:#fff;color:#0b0b0b}.bk{background:var(--bk);color:#fff}
+.lb{display:flex;align-items:center;gap:16px;font-size:clamp(14px,1.25vw,17px);margin-bottom:var(--hd)}
+.lb::before{content:"";width:clamp(28px,3.4vw,48px);height:1.5px;background:currentColor}
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.more{display:inline-flex;align-items:center;gap:14px;font-size:16px;font-weight:500;letter-spacing:.12em;padding:6px 0;margin-top:clamp(36px,5vw,64px)}
+.more::after{content:"→";font-family:Montserrat,sans-serif;font-weight:600;font-size:17px;letter-spacing:0;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.more:hover::after{transform:translateX(8px)}
+.kari{display:inline-block;font-size:10px;letter-spacing:.08em;border:1px solid currentColor;padding:2px 7px;opacity:.55;vertical-align:middle;margin-left:8px;font-weight:400}
+</style>
+
+<style>
+html,body{background:#fff}
+.pg{padding:clamp(128px,15vw,200px) var(--pad) var(--blk);background:#fff;color:#0b0b0b}
+.pg h1{font-size:clamp(34px,6vw,84px);font-weight:700;letter-spacing:.06em;line-height:1.3}
+.pg .lb{margin-bottom:clamp(20px,3vw,36px)}
+.pg .ld{margin-top:var(--hd);font-size:clamp(17px,1.9vw,26px);font-weight:700;line-height:1.9;letter-spacing:.05em}
+.pg .ld span{display:inline-block}
+.bs{padding:var(--sec) var(--pad);background:#fff;color:#0b0b0b;border-top:1px solid #0b0b0b}
+.bs.b{background:var(--bk);color:#fff;border-top:0}
+.bs .top{display:block}
+.bs .bn{margin-bottom:var(--blk)}
+.bn{position:relative;aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;gap:clamp(36px,8vw,120px);overflow:hidden;background:linear-gradient(135deg,#c9dcf1,#9fbfe2 60%,#86abd6)}
+.bn::before{content:"";position:absolute;inset:0;background:var(--im) var(--ps,center)/cover no-repeat}
+.bn::after{content:"";position:absolute;inset:0;background:rgba(25,40,60,.16)}
+.bn a,.bn>span{position:relative;z-index:1;display:block;max-width:76%;transition:opacity .3s}.bn a:hover{opacity:.7}
+.bn img{display:block;width:auto;max-width:100%;object-fit:contain;height:calc(var(--h)*1px);filter:brightness(0) invert(1) drop-shadow(0 1px 12px rgba(20,35,60,.35))}
+.bn small{position:absolute;z-index:1;right:12px;bottom:10px;font-size:10px;letter-spacing:.1em;color:#fff;border:1px solid rgba(255,255,255,.7);padding:2px 8px}
+@media (min-width:761px){.bn.sh{padding-right:24%;gap:clamp(36px,6vw,90px)}}
+@media (max-width:760px){.bn{aspect-ratio:4/3;gap:28px}.bn img{height:calc(var(--h)*.62px)}.bn.n2{flex-direction:column}.bn.lo{align-items:flex-end;padding-bottom:8%}.bn.lo::after{background:linear-gradient(rgba(25,40,60,.10) 45%,rgba(25,40,60,.42))}}
+.lgs{margin-top:clamp(28px,3.4vw,44px);display:flex;flex-wrap:wrap;align-items:center;gap:24px clamp(32px,4.5vw,64px)}.lgs a{display:block;transition:opacity .3s}.lgs a:hover{opacity:.55}.lgs img{display:block;width:auto;max-width:100%;object-fit:contain;object-position:left;height:calc(var(--h)*1px)}.lgs a,.lgs>span{max-width:100%}.bs.b .lgs img{filter:invert(1)}
+@media (max-width:760px){.lgs img{height:calc(var(--h)*.86px)}}
+.bs .pic{aspect-ratio:4/3;background:linear-gradient(135deg,#cfcfcf,#8d8d8d 55%,#5c5c5c);position:relative}
+.bs .pic{overflow:hidden}.bs .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block}
+.bs .pic.lg{background:#f2f2f0;display:grid;gap:1px}.bs .pic.lg.n2{grid-template-rows:1fr 1fr;background:#d9d9d9}.bs .pic.lg>div{background:#f2f2f0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;color:#0b0b0b}.bs .pic.lg b{font-size:clamp(18px,2vw,26px);font-weight:700;letter-spacing:.06em}.bs .pic.lg img.lgo{position:static;inset:auto;width:auto;height:auto;max-width:62%;max-height:42%;object-fit:contain;display:block}.bs .pic.lg.n2 img.lgo{max-width:58%;max-height:46%}
+.bs .pic.lg small{font-size:11px;letter-spacing:.08em;color:#777;border:1px solid #bbb;padding:2px 8px}
+.bs.b .pic.lg,.bs.b .pic.lg>div{background:#fff}.bs.b .pic.lg.n2{background:#d9d9d9}
+.bs .pic span{position:absolute;left:14px;bottom:12px;font-size:11px;letter-spacing:.1em;color:#fff;opacity:.9}
+.bs .no{font-size:clamp(14px,1.25vw,17px);opacity:.6;display:block;margin-bottom:14px}
+.bs h2{font-size:clamp(26px,3.6vw,52px);font-weight:700;letter-spacing:.06em;line-height:1.4}
+.bs .ct{margin-top:clamp(14px,2vw,24px);font-size:clamp(18px,2.2vw,30px);font-weight:700;line-height:1.7;letter-spacing:.05em}
+.bs .ct span{display:inline-block}
+.bs .bd{display:grid;grid-template-columns:5fr 6fr;gap:clamp(24px,6vw,96px);margin-top:var(--blk)}
+.bs p.ex{font-size:clamp(16px,1.35vw,18.5px);line-height:2;font-weight:500}
+.bs p.ex>span{display:block}.bs p.ex>span.kari{display:inline-block;margin:.8em 0 0}.bs p.ex>span.g{margin-top:1.1em}.bs p.ex>span>span{display:inline-block}
+.sm{font-size:clamp(13px,1.05vw,14.5px);line-height:1.9;opacity:.75;margin-top:1.4em}
+.pt{list-style:none;border-top:1px solid currentColor}
+.pt li{display:grid;grid-template-columns:3em 1fr;padding:clamp(18px,2.2vw,26px) 0;border-bottom:1px solid rgba(128,128,128,.45)}
+.pt i{font-style:normal;font-size:12px;opacity:.6;padding-top:.45em}
+.pt b{display:block;font-size:clamp(16px,1.5vw,20px);font-weight:700;letter-spacing:.05em;line-height:1.7}
+.pt div span{display:block;margin-top:4px;font-size:clamp(14.5px,1.15vw,16px);line-height:1.9;opacity:.85}
+.pt .kari{display:inline-block;margin-left:8px}
+.bs .lk{margin-top:clamp(24px,3vw,36px);display:flex;flex-wrap:wrap;gap:12px 32px;font-size:15px;font-weight:500;letter-spacing:.06em}
+.bs .lk a{border-bottom:1px solid currentColor;padding-bottom:6px}
+.bs .lk a::after{content:" ↗";font-family:Montserrat,sans-serif}
+.bs .lk em{font-style:normal;display:block;font-size:13px;opacity:.7;margin-top:6px;border:0}
+.bs .lk div a{display:inline-block}
+@media (max-width:760px){.bs .top,.bs .bd{grid-template-columns:1fr}.bs .bd{gap:var(--blk)}.bs p.ex{line-height:1.9}}
+</style>
+<main>
+<section class="pg">
+  <p class="lb en">BUSINESS</p><h1>事業内容</h1>
+  <p class="ld rv"><span>かたちは違っても、</span><span>目指すものはひとつ。</span><br><span>もっと自分を好きになる、</span><span>きっかけをつくること。</span></p>
+</section>
+
+<section class="bs" id="fitness">
+  <div class="top rv">
+    <div><span class="no en">01</span><h2>フィットネスジム事業</h2><p class="ct"><span>未来の自分に、</span><span>憧れろ。</span></p></div>
+  </div>
+  <div class="bd rv">
+    <div><p class="ex"><span><span>私たちは、“叶えたい理想の自分”という</span><span>一人ひとりのVISIONの実現に伴走する</span><span>フィットネスジムです。</span></span><span class="g"><span>理想の自分に近づくために必要なのは、</span><span>特別な努力ではなく、続けること。</span></span><span><span>パーソナルトレーナーの寄り添いと、</span><span>通いたくなる空間で、</span><span>運動の習慣化を支えます。</span></span></p>
+      <p class="lgs"><a href="https://vision24.jp/"><img style="--h:80" src="img/logo-vision24.png" alt="VISION24"></a></p></div>
+    <div><ul class="pt"><li><i class="en">01</i><div><b>習慣化につながるホスピタリティ</b><span>一人ひとりのニーズを理解した提案で、変化に寄り添いつづける。</span></div></li><li><i class="en">02</i><div><b>モチベーションの上がる空間</b><span>ポジティブな活気と清潔感あふれる、洗練された空間を演出する。</span></div></li><li><i class="en">03</i><div><b>心と体を磨き上げるコンテンツ</b><span>フィットネスの枠を超えた、多彩で効果的なコンテンツを提供する。</span></div></li></ul></div>
+  </div>
+</section>
+
+<section class="bs b" id="medical">
+  <div class="top rv">
+    <div><span class="no en">02</span><h2>メディカル支援事業</h2><p class="ct"><span>確かな技術を、</span><span>必要としている人へ。</span></p></div>
+  </div>
+  <div class="bd rv">
+    <div><p class="ex"><span><span>美容外科クリニックと、</span><span>アートメイク専門クリニック。</span></span><span><span>確かな技術と想いを持つ医師がいる場所を、</span><span>私たちは事業の面から支えています。</span></span><span class="g"><span>マーケティング、ブランドづくり、</span><span>そしてバックオフィス。</span></span><span><span>医師が医療に集中できる環境をつくり、</span><span>その技術を、必要としている人へつなぎます。</span></span></p>
+      <p class="sm">医療行為は、各クリニックの医師が行います。</p>
+      <p class="lgs"><a href="https://wclinic-fukuoka.jp/"><img style="--h:74" src="img/logo-wclinic.png" alt="W CLINIC FUKUOKA"></a><a href="https://artmake-fukuoka.jp/"><img style="--h:46" src="img/logo-amclinic.png" alt="AM CLINIC 素顔の私を、好きになる。"></a></p></div>
+    <div><ul class="pt"><li><i class="en">01</i><div><b>マーケティング支援</b><span>ホームページ、SNS、広告、検索対策などを通じて、クリニックの魅力を、必要としている人へ正しく届ける。</span></div></li><li><i class="en">02</i><div><b>ブランドづくり</b><span>理念やコンセプトを言葉にし、ロゴやデザインに落とし込むことで、クリニックの「らしさ」を形にする。</span></div></li><li><i class="en">03</i><div><b>バックオフィス支援</b><span>経理、労務、総務、採用、予約の対応まで。医療行為以外の業務を幅広く引き受け、医師が医療に集中できる環境を整える。</span></div></li></ul></div>
+  </div>
+</section>
+
+<section class="bs" id="healthcare" style="border-top:0">
+  <div class="top rv">
+    <div><span class="no en">03</span><h2>ヘルスケア事業</h2><p class="ct"><span>継続的に続ける医療を、</span><span>もっと手軽に。</span></p></div>
+  </div>
+  <div class="bd rv">
+    <div><p class="ex"><span><span>肌のこと、体のこと、</span><span>年齢とともに気になること。</span></span><span><span>日々の悩みは、誰にも言えないまま、</span><span>後回しにしてしまいがちです。</span></span><span class="g"><span>私たちは、会員制の</span><span>オンラインクリニックを運営し、</span></span><span><span>スマートフォンひとつで</span><span>医師に相談できる場をつくっています。</span></span><span class="g"><span>続けやすい仕組みで、</span></span><span><span>自分を好きになるきっかけを、</span><span>もっと身近に。</span></span></p>
+      <p class="sm">診療は、提携する医療機関の医師が行います。</p>
+      <p class="lgs"><span><img style="--h:30" src="img/logo-voc.png" alt="VISIONオンラインクリニック"></span><span class="kari">2027年1月開始予定</span></p></div>
+    <div><ul class="pt"><li><i class="en">01</i><div><b>いつでもどこでも、スマホで</b><span>予約から診療、お薬の受け取りまでを、スマートフォンひとつで完結できる仕組みを提供する。</span></div></li><li><i class="en">02</i><div><b>続けやすい会員制</b><span>日常的に使うものだからこそ、続けて利用する人ほど負担が軽くなる仕組みをつくる。</span></div></li><li><i class="en">03</i><div><b>福利厚生としての導入</b><span>企業の福利厚生として導入できるプランを用意し、働く人の毎日を支える。</span></div></li></ul></div>
+  </div>
+</section>
+</main>
+<style>
+.fo{background:var(--bk);color:#fff;padding:var(--blk) var(--pad) 36px}
+.fo .tl{width:min(132px,28vw)}
+.fo .ct{margin-top:clamp(36px,5vw,64px);padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font-size:15px;letter-spacing:.04em;color:#f0f0f0;line-height:2}
+.fo small{display:block;margin-top:44px;font-size:10px;color:var(--g2)}
+</style>
+<footer class="fo" id="contact">
+  {{TAGLINE}}
+  <div class="ct"><p>お問い合わせはメールにて承ります。<br>(メールアドレスをここに記載)<span class="kari">未設定</span></p>
+  <p><a href="philosophy.html">私たちの想い</a> / <a href="business.html">事業内容</a> / <a href="company.html">企業情報</a> / <a href="index.html#news">お知らせ</a> / <a href="privacy.html">プライバシーポリシー</a></p></div>
+  <small class="en">© VISION Inc.</small>
+</footer>
+<script>
+(function(){var rv=[].slice.call(document.querySelectorAll('.rv'));
+if(window.matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.1});rv.forEach(function(e){io.observe(e)})})();
+</script>
+<script>
+(function(){var b=document.querySelector('.menu'),n=document.querySelector('.mnav');if(!b||!n)return;
+function set(o){document.body.classList.toggle('mo',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く')}
+b.addEventListener('click',function(){set(!document.body.classList.contains('mo'))});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+</script>
+</body>
+</html>
