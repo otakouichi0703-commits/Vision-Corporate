@@ -25,7 +25,7 @@
 
 ## 書体
 
-- 欧文：Archivo（幅125・太さ900）
+- 欧文：Unbounded（太さ900）
 - 和文：Zen Maru Gothic Bold
 - どちらも SIL Open Font License 1.1（商用利用可）
 
