@@ -31,8 +31,11 @@ def news(limit=3):
 
 NEWS = news()
 
+# 公開するアドレス。共有したときの画像やタイトルに使う。ドメインが決まったら、ここを直す。
+SITE_URL = "https://visioninc.co.jp"
+
 for src in sorted((HERE / "src").glob("*.html")):
     t = src.read_text(encoding="utf-8")
-    t = t.replace("{{WORDMARK}}", WORDMARK).replace("{{TAGLINE}}", TAGLINE).replace("{{NEWS}}", NEWS)
+    t = t.replace("{{WORDMARK}}", WORDMARK).replace("{{TAGLINE}}", TAGLINE).replace("{{NEWS}}", NEWS).replace("{{SITE_URL}}", SITE_URL)
     (HERE / src.name).write_text(t, encoding="utf-8")
     print("built", src.name)
