@@ -1,0 +1,5 @@
+.assetsignore
+*.md
+*.py
+news.txt
+src

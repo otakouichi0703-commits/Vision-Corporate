@@ -1,0 +1,9 @@
+{
+  // Cloudflareでコーポレートサイトを表示するための設定です。
+  // サイトとして表示するのは site/ の中だけです（brand/ は表示しません）。
+  "name": "vision-corporate",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./site"
+  }
+}
