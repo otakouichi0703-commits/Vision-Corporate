@@ -69,49 +69,21 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
 
 <style>
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--bk)}
-.sc{position:absolute;inset:0;opacity:0;transition:opacity 2.2s ease}
-.sc.on{opacity:1}
-.sc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media (max-width:760px){.sc video{object-position:66% 50%}}
-.ph{position:absolute;inset:-12%;animation:drift 26s ease-in-out infinite alternate}
-.ph.a{background:radial-gradient(55% 60% at 24% 30%,#fff3dc 0,transparent 60%),linear-gradient(115deg,transparent 30%,rgba(255,244,222,.55) 42%,transparent 54%),radial-gradient(50% 60% at 82% 72%,#8f8676 0,transparent 66%),#b9ae9c}
-.ph.b{background:radial-gradient(50% 70% at 72% 28%,#f4efe6 0,transparent 60%),linear-gradient(70deg,transparent 40%,rgba(255,255,255,.4) 52%,transparent 62%),radial-gradient(55% 45% at 20% 78%,#8c8a86 0,transparent 66%),#b4b0a8;animation-duration:30s}
-.ph.c{background:radial-gradient(60% 50% at 40% 26%,#fdf1e0 0,transparent 62%),linear-gradient(100deg,transparent 28%,rgba(255,240,215,.45) 40%,transparent 50%),radial-gradient(45% 55% at 84% 80%,#857b6c 0,transparent 66%),#b3a794;animation-duration:34s}
-@keyframes drift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.12)}}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34) 0,rgba(0,0,0,.14) 26%,rgba(0,0,0,.14) 62%,rgba(0,0,0,.5) 100%);pointer-events:none}
 .ctr{position:absolute;inset:0;display:grid;place-items:center;padding:0 var(--pad);pointer-events:none}
 .ctr h1{width:min(280px,48vw);animation:rise 2.4s cubic-bezier(.2,.7,.2,1) .3s both}
 .tl{display:block;width:100%;height:auto}.ctr .tl{filter:drop-shadow(0 1px 14px rgba(0,0,0,.22))}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.ft{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(20px,4vh,40px);z-index:5}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,28px);list-style:none}
-.tab{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);color:rgba(255,255,255,.72);font:inherit;padding:14px 0 0;cursor:pointer;position:relative;transition:color .6s}
-.tab::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--wh)}
-.tab.on{color:var(--wh)}
-.tab.on::before{animation:bar var(--dur,8s) linear forwards}
-@keyframes bar{to{width:100%}}
-.tab .no{display:block;font-size:10px;color:rgba(255,255,255,.6);margin-bottom:6px}
-.tab.on .no{color:#fff}
-.tab .nm{font-size:clamp(12px,1.2vw,15.5px);font-weight:500;letter-spacing:.08em;line-height:1.5}
-.note{position:absolute;right:var(--pad);top:74px;z-index:5;font-size:10px;letter-spacing:.1em;color:#fff;border:1px solid rgba(255,255,255,.5);padding:5px 9px;background:rgba(0,0,0,.25)}
-@media (max-width:760px){.tab .nm{font-size:10.5px;letter-spacing:.02em;white-space:nowrap}.ctr h1{width:50vw}.note{top:58px}.tab{padding-top:10px}}
+@media (max-width:760px){.ctr h1{width:50vw}}
+@media (max-aspect-ratio:1/1){.ctr{place-items:end center;padding-bottom:13vh;padding-bottom:13svh}}
 </style>
 <main id="top">
 <section class="hero" aria-label="ファーストビュー">
-  <!-- 本番: 各 .sc の .ph を <video autoplay muted loop playsinline poster="..."> に差し替える -->
-  <div class="sc on" data-i="0"><video autoplay muted loop playsinline preload="auto" poster="video/hero-01.jpg" src="video/hero-01.mp4"></video></div>
-  <div class="sc" data-i="1"><div class="ph b"></div></div>
-  <div class="sc" data-i="2"><div class="ph c"></div></div>
+  <video class="hv" muted loop playsinline preload="auto" poster="video/hero.jpg" data-pc="video/hero.mp4" data-sp="video/hero-sp.mp4" data-sp-poster="video/hero-sp.jpg" aria-hidden="true" tabindex="-1"></video>
+  <script>(function(){var v=document.querySelector('.hv');if(!v)return;var sp=window.matchMedia('(max-aspect-ratio:1/1)').matches,still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;if(sp)v.poster=v.getAttribute('data-sp-poster');if(still)return;v.src=v.getAttribute(sp?'data-sp':'data-pc');v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})})();</script>
   <div class="veil"></div>
-  <p class="note" hidden>仮の映像(後で動画に差し替え)</p>
   <div class="ctr"><h1>{{TAGLINE}}</h1></div>
-  <div class="ft">
-    <ul class="tabs">
-      <li><button class="tab on" type="button" data-i="0"><span class="no en">01</span><span class="nm">フィットネスジム事業</span></button></li>
-      <li><button class="tab" type="button" data-i="1"><span class="no en">02</span><span class="nm">メディカル支援事業</span></button></li>
-      <li><button class="tab" type="button" data-i="2"><span class="no en">03</span><span class="nm">ヘルスケア事業</span></button></li>
-    </ul>
-  </div>
 </section>
 <style>
 .sec{padding:var(--sec) var(--pad);position:relative}
@@ -263,20 +235,7 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
 
 <script>
 (function(){
-  var DUR=8000,i=0,t=null;
-  var sc=[].slice.call(document.querySelectorAll('.sc')),tb=[].slice.call(document.querySelectorAll('.tab'));
   var still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-  document.documentElement.style.setProperty('--dur',DUR+'ms');
-  function show(n,manual){
-    i=(n+sc.length)%sc.length;
-    sc.forEach(function(e,k){e.classList.toggle('on',k===i)});
-    var nt=document.querySelector('.note');if(nt)nt.hidden=!sc[i].querySelector('.ph');
-    tb.forEach(function(e,k){e.classList.remove('on');if(k===i){void e.offsetWidth;e.classList.add('on')}e.setAttribute('aria-pressed',k===i)});
-    var v=sc[i].querySelector('video');if(v&&!still){try{v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(e){}}
-    clearTimeout(t);if(!still)t=setTimeout(function(){show(i+1)},DUR);
-  }
-  /*tabs*/tb.forEach(function(e){e.addEventListener('click',function(){show(+e.dataset.i,true)})});
-  show(0);
   var cds=[].slice.call(document.querySelectorAll('.cd')),mq=window.matchMedia('(max-width:680px)'),ct=0;
   function act(){ct=0;var m=innerHeight*.5,on=mq.matches;cds.forEach(function(c){var r=c.getBoundingClientRect();c.classList.toggle('on',on&&r.top<m&&r.bottom>m)})}
   addEventListener('scroll',function(){if(!ct)ct=requestAnimationFrame(act)},{passive:true});addEventListener('resize',act);act();
