@@ -233,6 +233,21 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
 </section>
 
 <style>
+.rc{display:block;background:var(--bk);color:#fff;padding:var(--sec) var(--pad);border-bottom:1px solid rgba(255,255,255,.3)}
+.rc .lb{margin-bottom:var(--hd)}
+.rc h2{font-size:clamp(26px,5vw,72px);font-weight:700;line-height:1.5;letter-spacing:.04em}
+.rc h2 span{display:inline-block}
+.rc .go{margin-top:clamp(32px,5vw,64px);display:inline-flex;align-items:center;gap:14px;font-size:16px;font-weight:500;letter-spacing:.12em}
+.rc .go::after{content:"→";font-family:Montserrat,sans-serif;font-weight:600;font-size:17px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.rc:hover .go::after{transform:translateX(8px)}
+</style>
+<a class="rc" href="recruit.html" id="recruit">
+  <p class="lb en">RECRUIT</p>
+  <h2 class="rv"><span>あなたは、</span><span>どんな自分で</span><span>ありたいですか。</span></h2>
+  <p class="go rv">採用情報</p>
+</a>
+
+<style>
 .fo{background:var(--bk);color:#fff;padding:var(--blk) var(--pad) 36px}
 .fo .tl{width:min(132px,28vw)}
 .fo .ct{margin-top:clamp(36px,5vw,64px);padding-top:28px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font-size:15px;letter-spacing:.04em;color:#f0f0f0;line-height:2}
