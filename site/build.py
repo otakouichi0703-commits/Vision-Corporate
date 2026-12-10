@@ -15,6 +15,15 @@ def svg(path, cls, label):
 WORDMARK = svg("wordmark/vision-wordmark-white.svg", "wm", "VISION")
 TAGLINE = svg("tagline/vision-tagline-white.svg", "tl", "もっと自分を好きになる。 VISION")
 
+def words():
+    """正式ロゴのうち、言葉（もっと自分を好きになる。）の部分だけを取り出す。ファーストビューの中央に使う。"""
+    s = TAGLINE
+    paths = re.findall(r'<path transform="translate\([^)]*\) scale\(0\.0294[^>]*/>', s)
+    return ('<svg class="wd" xmlns="http://www.w3.org/2000/svg" viewBox="0 -2 430.08 33" role="img" '
+            'aria-label="もっと自分を好きになる。"><g fill="#ffffff">%s</g></svg>' % "".join(paths))
+
+WORDS = words()
+
 def news(limit=3):
     """news.txt を読んで、トップページに出すお知らせ（新しい順に limit 件）を作る。"""
     items = []
@@ -36,6 +45,6 @@ SITE_URL = "https://visioninc.co.jp"
 
 for src in sorted((HERE / "src").glob("*.html")):
     t = src.read_text(encoding="utf-8")
-    t = t.replace("{{WORDMARK}}", WORDMARK).replace("{{TAGLINE}}", TAGLINE).replace("{{NEWS}}", NEWS).replace("{{SITE_URL}}", SITE_URL)
+    t = t.replace("{{WORDMARK}}", WORDMARK).replace("{{TAGLINE}}", TAGLINE).replace("{{WORDS}}", WORDS).replace("{{NEWS}}", NEWS).replace("{{SITE_URL}}", SITE_URL)
     (HERE / src.name).write_text(t, encoding="utf-8")
     print("built", src.name)
