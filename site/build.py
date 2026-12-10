@@ -1,7 +1,7 @@
-"""src/ のページにロゴを差し込んで、site/ 直下に完成版を書き出す。
+"""src/ のページにロゴとお知らせ（news.txt）を差し込んで、site/ 直下に完成版を書き出す。
 使い方:  python3 site/build.py
 """
-import re, pathlib
+import re, html, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 LOGO = HERE.parent / "brand" / "logo"
 
@@ -15,8 +15,24 @@ def svg(path, cls, label):
 WORDMARK = svg("wordmark/vision-wordmark-white.svg", "wm", "VISION")
 TAGLINE = svg("tagline/vision-tagline-white.svg", "tl", "もっと自分を好きになる。 VISION")
 
+def news(limit=3):
+    """news.txt を読んで、トップページに出すお知らせ（新しい順に limit 件）を作る。"""
+    items = []
+    for line in (HERE / "news.txt").read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        p = [x.strip() for x in line.split("|")] + ["", ""]
+        date, text, link = html.escape(p[0]), html.escape(p[1]), p[2]
+        if link:
+            text = '<a href="%s">%s</a>' % (html.escape(link, quote=True), text)
+        items.append('<li><time class="en">%s</time><span>%s</span></li>' % (date, text))
+    return "".join(items[:limit])
+
+NEWS = news()
+
 for src in sorted((HERE / "src").glob("*.html")):
     t = src.read_text(encoding="utf-8")
-    t = t.replace("{{WORDMARK}}", WORDMARK).replace("{{TAGLINE}}", TAGLINE)
+    t = t.replace("{{WORDMARK}}", WORDMARK).replace("{{TAGLINE}}", TAGLINE).replace("{{NEWS}}", NEWS)
     (HERE / src.name).write_text(t, encoding="utf-8")
     print("built", src.name)
