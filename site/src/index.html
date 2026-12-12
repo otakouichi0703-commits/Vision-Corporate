@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* 設計: 黒・白・灰のみ／角丸なし／全面映像+ロゴだけの引き算。18秒の映像1本を音なしで繰り返す */
+/* 設計: 黒・白・灰のみ／角丸なし／全面映像+ロゴだけの引き算。15秒のカラー映像1本を音なしで繰り返す */
 :root{--bk:#0b0b0b;--wh:#fff;--g1:#bdbdbd;--g2:#6f6f6f;--line:rgba(255,255,255,.3);--pad:clamp(22px,4.5vw,64px);--sec:clamp(56px,9vw,132px);--blk:clamp(40px,6vw,84px);--hd:clamp(20px,3vw,44px)}
 *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
 html,body{height:100%;background:var(--bk);color:var(--wh)}
@@ -71,7 +71,7 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--bk)}
 .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34) 0,rgba(0,0,0,.14) 26%,rgba(0,0,0,.14) 62%,rgba(0,0,0,.5) 100%);pointer-events:none}
-.ctr{position:absolute;inset:0;display:grid;place-items:center;padding:0 var(--pad);pointer-events:none}
+.ctr{position:absolute;inset:0;display:grid;place-items:center;padding:54vh var(--pad) 0;padding:54svh var(--pad) 0;pointer-events:none}
 .ctr h1{width:min(280px,48vw);animation:rise 2.4s cubic-bezier(.2,.7,.2,1) .3s both}
 .tl{display:block;width:100%;height:auto}.ctr .tl{filter:drop-shadow(0 1px 14px rgba(0,0,0,.22))}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -79,7 +79,7 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
 </style>
 <main id="top">
 <section class="hero" aria-label="ファーストビュー">
-  <video class="hv" muted loop playsinline preload="auto" poster="video/hero.jpg" data-pc="video/hero.mp4" data-sp="video/hero-sp.mp4" data-sp-poster="video/hero-sp.jpg" aria-hidden="true" tabindex="-1"></video>
+  <video class="hv" muted loop playsinline preload="auto" poster="video/hero.jpg?v=color15" data-pc="video/hero.mp4?v=color15" data-sp="video/hero-sp.mp4?v=color15" data-sp-poster="video/hero-sp.jpg?v=color15" aria-hidden="true" tabindex="-1"></video>
   <script>(function(){var v=document.querySelector('.hv');if(!v)return;var sp=window.matchMedia('(max-aspect-ratio:1/1)').matches,still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;if(sp)v.poster=v.getAttribute('data-sp-poster');if(still)return;v.src=v.getAttribute(sp?'data-sp':'data-pc');v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})})();</script>
   <div class="veil"></div>
   <div class="ctr"><h1>{{TAGLINE}}</h1></div>
