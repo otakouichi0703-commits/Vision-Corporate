@@ -84,11 +84,11 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
 </style>
 <main id="top">
 <section class="hero" aria-label="ファーストビュー">
-  <img class="hv film-image" src="video/hero.jpg?v=bw24" alt="">
+  <img class="hv film-image" src="video/hero.jpg?v=recut1" alt="">
   <video class="hv film-video" muted playsinline loop preload="none" hidden aria-hidden="true"></video>
   <div class="film-actions">
     <button type="button" hidden></button>
-    <a href="video/hero.mp4?v=shore2">動画を開く</a>
+    <a href="video/hero.mp4?v=recut1">動画を開く</a>
   </div>
   <script>
   (function(){
@@ -103,7 +103,7 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
       video.pause();
       video.hidden=true;
       image.hidden=false;
-      link.href=base+'.mp4?v=shore2';
+      link.href=base+'.mp4?v=recut1';
       button.hidden=false;
       button.textContent=paused?'▶ 再生':'Ⅱ 一時停止';
       function animate(){
@@ -113,11 +113,11 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
         video.pause();
         video.hidden=true;
         image.hidden=false;
-        image.src=base+'-motion.webp?v=shore2';
+        image.src=base+'-motion.webp?v=recut1';
       }
-      if(paused){image.src=base+'.jpg?v=bw24';return;}
+      if(paused){image.src=base+'.jpg?v=recut1';return;}
       if(phone.matches){animate();return;}
-      video.poster=base+'.jpg?v=bw24';
+      video.poster=base+'.jpg?v=recut1';
       video.muted=true;
       video.src=link.href;
       image.hidden=true;
