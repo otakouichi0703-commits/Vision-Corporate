@@ -97,56 +97,76 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
     const phone=matchMedia('(max-aspect-ratio:1/1)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
     let paused=reduce.matches, timer, version=0;
     function render(){
-      const run=++version, base='video/hero'+(phone.matches?'-sp':'');
+      const run=++version, mobile=phone.matches;
+      const base='video/hero'+(mobile?'-sp':'');
       const poster=base+'.jpg?v=recut1';
-      clearTimeout(timer);
-      video.onplaying=video.onerror=video.onwaiting=video.ontimeupdate=null;
-      video.pause();
-      link.href=base+'.mp4?v=film24hq';
+      const sources=[];
+      const supports=codec=>!!video.canPlayType('video/mp4; codecs="'+codec+'"');
+      if(supports(mobile?'hvc1.2.4.L93.B0':'hvc1.2.4.L120.B0'))sources.push(base+'-10bit.mp4');
+      if(supports(mobile?'av01.0.05M.10':'av01.0.08M.10'))sources.push(base+'-av1.mp4');
+      sources.push(base+'.mp4?v=film24hq');
+      let attempt=0;
+      function reset(){
+        clearTimeout(timer);
+        video.onplaying=video.onerror=video.onwaiting=null;
+        video.pause();
+      }
+      reset();
+      link.href=sources[0];
       button.hidden=false;
       button.textContent=paused?'▶ 再生':'Ⅱ 一時停止';
-      let fallback=false;
-      function animate(){
-        if(run!==version || paused || fallback)return;
-        fallback=true;
-        clearTimeout(timer);
-        video.onplaying=video.onerror=video.onwaiting=video.ontimeupdate=null;
-        video.pause();
-        video.hidden=true;
-        video.removeAttribute('src');
-        video.load();
-        image.src=base+'-motion.webp?v=film24hq';
-        image.hidden=false;
-      }
       if(paused){
         video.hidden=true;
         image.src=poster;
         image.hidden=false;
         return;
       }
-      image.hidden=true;
-      video.hidden=false;
-      video.poster=poster;
-      video.defaultMuted=video.muted=video.playsInline=true;
-      video.src=link.href;
-      function watch(){
-        clearTimeout(timer);
-        const last=video.currentTime;
-        timer=setTimeout(()=>{
-          if(run!==version || paused || fallback)return;
-          if(document.hidden || video.getBoundingClientRect().bottom<=0)return;
-          if(Math.abs(video.currentTime-last)<0.02)animate();
-          else watch();
-        },5000);
+      function playNext(){
+        if(run!==version || paused)return;
+        reset();
+        const token=++attempt;
+        const current=()=>run===version && token===attempt && !paused;
+        const url=sources.shift();
+        if(!url){
+          video.hidden=true;
+          video.removeAttribute('src');
+          video.load();
+          image.src=base+'-motion.webp?v=film24hq';
+          image.hidden=false;
+          return;
+        }
+        link.href=url;
+        image.hidden=true;
+        video.hidden=false;
+        video.poster=poster;
+        video.defaultMuted=video.muted=video.playsInline=true;
+        video.src=url;
+        function retry(error){
+          if(!current())return;
+          if(error && error.name==='NotAllowedError')sources.length=0;
+          playNext();
+        }
+        function watch(){
+          if(!current())return;
+          clearTimeout(timer);
+          const last=video.currentTime;
+          timer=setTimeout(()=>{
+            if(!current())return;
+            if(document.hidden || video.getBoundingClientRect().bottom<=0){watch();return;}
+            if(Math.abs(video.currentTime-last)<0.02)retry();
+            else watch();
+          },5000);
+        }
+        video.onerror=retry;
+        video.onplaying=video.onwaiting=watch;
+        watch();
+        const playing=video.play();
+        if(playing)playing.catch(retry);
       }
-      video.onerror=animate;
-      video.onplaying=video.onwaiting=watch;
-      watch();
-      const playing=video.play();
-      if(playing)playing.catch(animate);
+      playNext();
     }
     document.addEventListener('visibilitychange',()=>{
-      if(!document.hidden && !paused && !video.hidden)render();
+      if(!document.hidden && !paused && !video.hidden && video.paused)render();
     });
     button.onclick=()=>{paused=!paused;render()};
     phone.addListener(render);
