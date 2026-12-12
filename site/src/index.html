@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* 設計: 黒・白・灰のみ／角丸なし／全面映像+ロゴだけの引き算。15秒のカラー映像1本を音なしで繰り返す */
+/* 設計: 黒・白・灰のみ／角丸なし／全面映像+ロゴだけの引き算。15秒のモノクロ映像1本を音なしで繰り返す */
 :root{--bk:#0b0b0b;--wh:#fff;--g1:#bdbdbd;--g2:#6f6f6f;--line:rgba(255,255,255,.3);--pad:clamp(22px,4.5vw,64px);--sec:clamp(56px,9vw,132px);--blk:clamp(40px,6vw,84px);--hd:clamp(20px,3vw,44px)}
 *{box-sizing:border-box;margin:0;padding:0;border-radius:0}
 html,body{height:100%;background:var(--bk);color:var(--wh)}
@@ -69,7 +69,12 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
 
 <style>
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--bk)}
-.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;max-height:56.25vw;margin:auto}
+@media(max-aspect-ratio:1/1){.hv{max-height:150vw}}
+ .film-actions{position:absolute;z-index:2;bottom:max(22px,env(safe-area-inset-bottom));right:var(--pad);display:flex;gap:9px;align-items:center}
+.film-actions button,.film-actions a{font:500 12px/1.4 sans-serif;letter-spacing:.06em;color:white;padding:11px 14px;border:1px solid #ffffff80;border-radius:30px;background:#1119;cursor:pointer;text-decoration:none}
+.film-actions button[hidden]{display:none}
+.hv[hidden]{display:none}
 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34) 0,rgba(0,0,0,.14) 26%,rgba(0,0,0,.14) 62%,rgba(0,0,0,.5) 100%);pointer-events:none}
 .ctr{position:absolute;inset:0;display:grid;place-items:center;padding:0 var(--pad);pointer-events:none}
 .ctr h1{width:min(280px,48vw);animation:rise 2.4s cubic-bezier(.2,.7,.2,1) .3s both}
@@ -79,8 +84,56 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
 </style>
 <main id="top">
 <section class="hero" aria-label="ファーストビュー">
-  <video class="hv" muted loop playsinline preload="auto" poster="video/hero.jpg?v=color15b" data-pc="video/hero.mp4?v=color15b" data-sp="video/hero-sp.mp4?v=color15b" data-sp-poster="video/hero-sp.jpg?v=color15b" aria-hidden="true" tabindex="-1"></video>
-  <script>(function(){var v=document.querySelector('.hv');if(!v)return;var sp=window.matchMedia('(max-aspect-ratio:1/1)').matches,still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;if(sp)v.poster=v.getAttribute('data-sp-poster');if(still)return;v.src=v.getAttribute(sp?'data-sp':'data-pc');v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})})();</script>
+  <img class="hv film-image" src="video/hero.jpg?v=bw24" alt="">
+  <video class="hv film-video" muted playsinline loop preload="none" hidden aria-hidden="true"></video>
+  <div class="film-actions">
+    <button type="button" hidden></button>
+    <a href="video/hero.mp4?v=bw24">動画を開く</a>
+  </div>
+  <script>
+  (function(){
+    const image=document.querySelector('.film-image'),video=document.querySelector('.film-video');
+    const link=document.querySelector('.film-actions a'),button=document.querySelector('.film-actions button');
+    const phone=matchMedia('(max-aspect-ratio:1/1)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+    let paused=reduce.matches, timer, version=0;
+    function render(){
+      const run=++version, base='video/hero'+(phone.matches?'-sp':'');
+      clearTimeout(timer);
+      video.onplaying=video.onerror=video.onwaiting=null;
+      video.pause();
+      video.hidden=true;
+      image.hidden=false;
+      link.href=base+'.mp4?v=bw24';
+      button.hidden=false;
+      button.textContent=paused?'▶ 再生':'Ⅱ 一時停止';
+      function animate(){
+        if(run!==version || paused)return;
+        clearTimeout(timer);
+        video.onplaying=video.onerror=video.onwaiting=null;
+        video.pause();
+        video.hidden=true;
+        image.hidden=false;
+        image.src=base+'-motion.webp';
+      }
+      if(paused){image.src=base+'.jpg?v=bw24';return;}
+      if(phone.matches){animate();return;}
+      video.poster=base+'.jpg?v=bw24';
+      video.muted=true;
+      video.src=link.href;
+      image.hidden=true;
+      video.hidden=false;
+      video.onerror=animate;
+      video.onplaying=()=>clearTimeout(timer);
+      video.onwaiting=()=>{clearTimeout(timer);timer=setTimeout(animate,3500)};
+      timer=setTimeout(animate,3500);
+      video.play().catch(animate);
+    }
+    button.onclick=()=>{paused=!paused;render()};
+    phone.addListener(render);
+    reduce.addListener(()=>{paused=reduce.matches;render()});
+    render();
+  })();
+  </script>
   <div class="veil"></div>
   <div class="ctr"><h1>{{TAGLINE}}</h1></div>
 </section>
