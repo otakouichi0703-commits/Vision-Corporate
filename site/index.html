@@ -85,10 +85,10 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
 <main id="top">
 <section class="hero" aria-label="ファーストビュー">
   <img class="hv film-image" src="video/hero.jpg?v=recut1" alt="">
-  <video class="hv film-video" muted playsinline loop preload="none" hidden aria-hidden="true"></video>
+  <video class="hv film-video" muted playsinline webkit-playsinline loop preload="auto" hidden aria-hidden="true"></video>
   <div class="film-actions">
     <button type="button" hidden></button>
-    <a href="video/hero.mp4?v=recut1">動画を開く</a>
+    <a href="video/hero.mp4?v=film24hq">動画を開く</a>
   </div>
   <script>
   (function(){
@@ -98,36 +98,56 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
     let paused=reduce.matches, timer, version=0;
     function render(){
       const run=++version, base='video/hero'+(phone.matches?'-sp':'');
+      const poster=base+'.jpg?v=recut1';
       clearTimeout(timer);
-      video.onplaying=video.onerror=video.onwaiting=null;
+      video.onplaying=video.onerror=video.onwaiting=video.ontimeupdate=null;
       video.pause();
-      video.hidden=true;
-      image.hidden=false;
-      link.href=base+'.mp4?v=recut1';
+      link.href=base+'.mp4?v=film24hq';
       button.hidden=false;
       button.textContent=paused?'▶ 再生':'Ⅱ 一時停止';
+      let fallback=false;
       function animate(){
-        if(run!==version || paused)return;
+        if(run!==version || paused || fallback)return;
+        fallback=true;
         clearTimeout(timer);
-        video.onplaying=video.onerror=video.onwaiting=null;
+        video.onplaying=video.onerror=video.onwaiting=video.ontimeupdate=null;
         video.pause();
         video.hidden=true;
+        video.removeAttribute('src');
+        video.load();
+        image.src=base+'-motion.webp?v=film24hq';
         image.hidden=false;
-        image.src=base+'-motion.webp?v=recut1';
       }
-      if(paused){image.src=base+'.jpg?v=recut1';return;}
-      if(phone.matches){animate();return;}
-      video.poster=base+'.jpg?v=recut1';
-      video.muted=true;
-      video.src=link.href;
+      if(paused){
+        video.hidden=true;
+        image.src=poster;
+        image.hidden=false;
+        return;
+      }
       image.hidden=true;
       video.hidden=false;
+      video.poster=poster;
+      video.defaultMuted=video.muted=video.playsInline=true;
+      video.src=link.href;
+      function watch(){
+        clearTimeout(timer);
+        const last=video.currentTime;
+        timer=setTimeout(()=>{
+          if(run!==version || paused || fallback)return;
+          if(document.hidden || video.getBoundingClientRect().bottom<=0)return;
+          if(Math.abs(video.currentTime-last)<0.02)animate();
+          else watch();
+        },5000);
+      }
       video.onerror=animate;
-      video.onplaying=()=>clearTimeout(timer);
-      video.onwaiting=()=>{clearTimeout(timer);timer=setTimeout(animate,3500)};
-      timer=setTimeout(animate,3500);
-      video.play().catch(animate);
+      video.onplaying=video.onwaiting=watch;
+      watch();
+      const playing=video.play();
+      if(playing)playing.catch(animate);
     }
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden && !paused && !video.hidden)render();
+    });
     button.onclick=()=>{paused=!paused;render()};
     phone.addListener(render);
     reduce.addListener(()=>{paused=reduce.matches;render()});
