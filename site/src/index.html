@@ -88,7 +88,7 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
   <video class="hv film-video" muted playsinline loop preload="none" hidden aria-hidden="true"></video>
   <div class="film-actions">
     <button type="button" hidden></button>
-    <a href="video/hero.mp4?v=bw24">動画を開く</a>
+    <a href="video/hero.mp4?v=level1">動画を開く</a>
   </div>
   <script>
   (function(){
@@ -103,7 +103,7 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
       video.pause();
       video.hidden=true;
       image.hidden=false;
-      link.href=base+'.mp4?v=bw24';
+      link.href=base+'.mp4?v=level1';
       button.hidden=false;
       button.textContent=paused?'▶ 再生':'Ⅱ 一時停止';
       function animate(){
@@ -113,7 +113,7 @@ body.mo .hd{color:#fff!important;background:transparent!important}body.mo .hd .w
         video.pause();
         video.hidden=true;
         image.hidden=false;
-        image.src=base+'-motion.webp';
+        image.src=base+'-motion.webp?v=level1';
       }
       if(paused){image.src=base+'.jpg?v=bw24';return;}
       if(phone.matches){animate();return;}
